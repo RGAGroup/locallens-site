@@ -172,9 +172,32 @@ export function FaqAndFooter() {
             </a>
           </div>
         </div>
-        <div className="border-t border-white/10 py-5 px-5 sm:px-8 text-center text-xs text-sky-200/55">
-          © {new Date().getFullYear()} LocalLens · Inteligência Comercial B2B. Todos os direitos
-          reservados.
+        <div className="border-t border-white/10 py-5 px-5 sm:px-8">
+          <div className="max-w-[1260px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sky-200/60">
+            <span>
+              © {new Date().getFullYear()} LocalLens · Inteligência Comercial B2B. Todos os
+              direitos reservados.
+            </span>
+            <div className="flex flex-wrap items-center gap-5">
+              <a href="/privacidade" className="hover:text-white transition-colors">
+                Política de Privacidade
+              </a>
+              <a href="/termos" className="hover:text-white transition-colors">
+                Termos de Uso
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("locallens:open-cookie-banner"));
+                  }
+                }}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Preferências de cookies
+              </button>
+            </div>
+          </div>
         </div>
       </footer>
     </>
